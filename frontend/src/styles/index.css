@@ -1,0 +1,243 @@
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+@import "tailwindcss";
+
+:root {
+  --sf-dark: #21100B;
+  --sf-deep: #29160F;
+  --sf-choco: #472419;
+  --sf-caramel: #C28A55;
+  --sf-gold: #D5A16D;
+  --sf-cream: #FFF3E5;
+  --sf-beige: #F2E5D5;
+  --sf-text: #715344;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  background: var(--sf-cream);
+  color: var(--sf-dark);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.font-serif-display {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+.sf-hero {
+  isolation: isolate;
+}
+
+.sf-hero-glow {
+  position: absolute;
+  width: 750px;
+  height: 750px;
+  top: 50%;
+  right: -12%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(160, 91, 44, 0.22),
+    rgba(160, 91, 44, 0.05) 45%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.sf-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  min-height: 54px;
+  padding: 0 27px;
+  background: var(--sf-caramel);
+  color: var(--sf-dark);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.sf-primary-btn:hover {
+  background: var(--sf-cream);
+  transform: translateY(-3px);
+}
+
+.sf-primary-btn span {
+  font-size: 17px;
+}
+
+.sf-dark-btn:hover {
+  background: var(--sf-caramel);
+  color: var(--sf-dark);
+}
+
+.sf-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--sf-cream);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.sf-text-link:hover {
+  color: var(--sf-gold);
+}
+
+.sf-dark-link {
+  color: var(--sf-dark);
+}
+
+.sf-section {
+  padding-top: 105px;
+  padding-bottom: 105px;
+}
+
+.sf-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.sf-eyebrow {
+  color: #A66A3C;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.25em;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+
+.sf-heading {
+  margin-top: 14px;
+  color: var(--sf-dark);
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(3rem, 5vw, 5.4rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.sf-heading span {
+  color: #A66A3C;
+  font-style: italic;
+}
+
+.sf-reveal {
+  will-change: transform, opacity;
+}
+
+canvas {
+  display: block;
+}
+
+.warp-text-wrapper {
+  display: inline-block;
+  opacity: 0;
+  transform: perspective(700px) rotateX(65deg) translateY(100%);
+  filter: blur(12px);
+  transform-origin: center bottom;
+  transition:
+    transform 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.9s ease,
+    filter 1s ease;
+}
+
+.warp-text-wrapper.warp-visible {
+  opacity: 1;
+  transform: perspective(700px) rotateX(0deg) translateY(0);
+  filter: blur(0);
+}
+
+::selection {
+  color: var(--sf-cream);
+  background: #754329;
+}
+
+@media (max-width: 768px) {
+  .sf-section {
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+
+  .sf-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .sf-hero-glow {
+    width: 450px;
+    height: 450px;
+    right: -45%;
+    top: 65%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .warp-text-wrapper {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
